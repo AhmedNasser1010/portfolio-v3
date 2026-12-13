@@ -2,7 +2,7 @@ export type LinkKey = "resume" | "github" | "linkedin" | "phone" | "whatsapp" | 
 
 export const LINKS: Record<LinkKey, string> = {
   resume:
-    "https://drive.google.com/file/d/1XRp0Js-LMicQUKHHBsDLUWipDKedKMkB/view?usp=sharing",
+    "https://drive.google.com/file/d/1jC-zEfINqCmVAq0ayetthUj9qqrk_Kjf/view",
   github: "https://github.com/AhmedNasser1010",
   linkedin: "https://www.linkedin.com/in/ahmednasser2004/",
   phone: "+201117073085",
