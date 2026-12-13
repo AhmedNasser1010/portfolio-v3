@@ -1,4 +1,4 @@
-import { Container, Gallery } from "@/components/ui";
+import { Container, Gallery, ScreenshotCarousel } from "@/components/ui";
 import { cleanLink } from "@/lib/utils/cleanLink";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
@@ -8,7 +8,6 @@ import { IoEarthSharp } from "react-icons/io5";
 import Loading from "./loading";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { styleEnAr } from "@/lib/utils/styleEnAr";
-import { titleToKebab } from "@/lib/utils";
 import { CONSTANTS, PROJECTS } from "@/constants";
 import { Metadata } from "next";
 
@@ -22,9 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
   const projectsT = await getTranslations({ locale, namespace: "Projects" });
 
-  const currentProject = PROJECTS.find(
-    (p) => p.title.toLowerCase().replace(/\s+/g, "-") === project,
-  );
+  const currentProject = PROJECTS.find((p) => p.slug === project);
 
   if (!currentProject) {
     return {
@@ -78,7 +75,7 @@ interface Props {
 
 export async function generateStaticParams() {
   return PROJECTS.map((project) => ({
-    project: project.title.toLowerCase().replace(/\s+/g, "-"),
+    project: project.slug,
   }));
 }
 
@@ -89,9 +86,7 @@ export default async function ProjectPage({ params }: Props) {
   const projectsT = await getTranslations("Projects");
   const { project } = await params;
 
-  const currentProject = PROJECTS.find(
-    (p) => p.title.toLowerCase().replace(/\s+/g, "-") === project,
-  );
+  const currentProject = PROJECTS.find((p) => p.slug === project);
 
   if (!currentProject) {
     notFound();
@@ -151,7 +146,7 @@ export default async function ProjectPage({ params }: Props) {
           />
           <div className="mb-12">
             <div className="flex items-center justify-between mb-3">
-              <Link href={`/#${titleToKebab(currentProject.title)}`}>
+              <Link href={`/#${currentProject.slug}`}>
                 <FaLongArrowAltLeft
                   className={`${styleEnAr(locale, "", "-scale-x-100")} text-[#b5b5b5]`}
                 />
@@ -175,16 +170,32 @@ export default async function ProjectPage({ params }: Props) {
               </p>
             </div>
 
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="none"
-              className="w-fit h-[300px] md:h-[400px] mb-6 object-cover pointer-events-none shadow-xl rounded-2xl"
-            >
-              <source src={currentProject.video} type="video/mp4" />
-            </video>
+            {currentProject.video ? (
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="none"
+                className="w-fit h-[300px] md:h-[400px] mb-6 object-cover pointer-events-none shadow-xl rounded-2xl"
+              >
+                <source src={currentProject.video} type="video/mp4" />
+              </video>
+            ) : (
+              <div className="w-full max-w-[720px] aspect-video mb-6 overflow-hidden rounded-2xl shadow-xl">
+                <ScreenshotCarousel
+                  images={currentProject.gallery.map((image, index) => ({
+                    src: image,
+                    alt: `${currentProject.title} screenshot ${index + 1}`,
+                  }))}
+                  priority
+                  showDots
+                  interactive
+                  sizes="(min-width: 768px) 720px, 100vw"
+                  className="h-full w-full"
+                />
+              </div>
+            )}
           </div>
 
           <div className="md:flex md:flex-row-reverse md:items-start md:justify-between md:gap-8 md:mb-12">

@@ -2,7 +2,6 @@ import { Link } from "@/i18n/navigation";
 import Project from "./Project";
 import ProjectsGrid from "./ProjectsGrid";
 import { Container } from "@/components/ui";
-import { titleToKebab } from "@/lib/utils";
 import { PROJECTS } from "@/constants";
 import { getLocale, getTranslations } from "next-intl/server";
 import { styleEnAr } from "@/lib/utils/styleEnAr";
@@ -26,9 +25,13 @@ const Projects = async () => {
             <Link
               key={index}
               className="block w-full"
-              href={`/projects/${titleToKebab(project.title)}`}
+              href={`/projects/${project.slug}`}
             >
-              <Project project={project} height={cardHeights[index]} />
+              <Project
+                project={project}
+                height={cardHeights[index]}
+                priority={index === 0}
+              />
             </Link>
           ))}
         </ProjectsGrid>

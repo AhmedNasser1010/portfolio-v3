@@ -110,9 +110,9 @@
       "summary": "An AI-powered Telegram chatbot that helps users find train schedules, check delays, and get station details.",
       "description": "The Train Tracking RAG Chatbot is an AI-powered chatbot deployed on Cloudflare Workers that helps users find train schedules, check delays, and get station details via Telegram. It uses a Text-to-SQL model to convert natural language questions into database queries, retrieves results from a PostgreSQL database, and generates natural language responses using a Data-to-Text model. The system supports Arabic and English, automatically tracks most used trains, and shares location-based delay improvements."
     },
-    "davon-online-school": {
-      "summary": "A multi-page landing website for a business consulting school with responsive design and smooth animations.",
-      "description": "Davon Online School of Business Consulting is a comprehensive multi-page landing website designed to provide high-quality business consulting education. The site features pages for Home, Who We Are, Learning Modules, Resources, Our Team, and Contact with an FAQ section. It includes a clean and modern design with intuitive navigation, responsive layouts for all devices, and smooth animations. Visitors can explore courses, meet instructors, and subscribe to the mailing list."
+    "davon": {
+      "summary": "A responsive multi-page landing website for a business consulting school — Second Place in a landing page development challenge.",
+      "description": "Davon is a responsive, multi-page landing website for an online business consulting school. It includes structured sections for program information, learning resources, and contact details, with responsive layouts and interactive navigation built in HTML, CSS, and JavaScript. The project earned Second Place in a Landing Page Development Challenge."
     }
   }
 }

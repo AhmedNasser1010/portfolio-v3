@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
 
     for (const project of PROJECTS) {
-      const slug = project.title.toLowerCase().replace(/\s+/g, "-");
+      const slug = project.slug;
       const images = project.gallery.map((img) => `${baseUrl}${img}`);
 
       routes.push({

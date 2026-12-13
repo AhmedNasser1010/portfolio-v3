@@ -1,6 +1,7 @@
 export type ProjectType = {
   title: string;
-  video: string;
+  slug: string;
+  video?: string;
   ogImage: string;
   gallery: string[];
   summary: string;
@@ -13,6 +14,7 @@ export type ProjectType = {
 export const PROJECTS: ProjectType[] = [
   {
     title: "OrderSync",
+    slug: "ordersync",
     video: "/project-videos/ordersync-vid.mp4",
     ogImage: "/images/projects/ordersync/customer-screen-1.jpg",
     gallery: [
@@ -39,6 +41,7 @@ export const PROJECTS: ProjectType[] = [
   },
   {
     title: "Mind Space",
+    slug: "mind-space",
     video: "/project-videos/mindspace-vid.mp4",
     ogImage: "/images/projects/mindspace/mindspace-1.png",
     gallery: [
@@ -55,5 +58,24 @@ export const PROJECTS: ProjectType[] = [
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zustand", "Radix UI"],
     github: "https://github.com/AhmedNasser1010/mind-space",
     view: "https://mindspace-me.vercel.app",
-  }
+  },
+  {
+    title: "Davon — Business Consulting Landing Page",
+    slug: "davon",
+    ogImage: "/images/projects/davon-school/davon-1.png",
+    gallery: [
+      "/images/projects/davon-school/davon-1.png",
+      "/images/projects/davon-school/davon-2.png",
+      "/images/projects/davon-school/davon-3.png",
+      "/images/projects/davon-school/davon-4.png",
+      "/images/projects/davon-school/davon-5.png",
+    ],
+    summary:
+      "A responsive multi-page landing website for a business consulting school, awarded Second Place in a landing page development challenge.",
+    description:
+      "Davon is a responsive, multi-page landing website for an online business consulting school. It includes structured sections for program information, learning resources, and contact details, with responsive layouts and interactive navigation built in HTML, CSS, and JavaScript. The project earned Second Place in a Landing Page Development Challenge.",
+    technologies: ["HTML5", "CSS3", "JavaScript"],
+    github: "https://github.com/AhmedNasser1010/Davon-Online-School",
+    view: "https://ahmednasser1010.github.io/Davon-Online-School/",
+  },
 ];
